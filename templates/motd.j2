@@ -1,0 +1,31 @@
+{% if ansible_facts['os_family'] == 'Debian' %}
+**********************************************
+*   Welcome to a Debian-based System!        *
+**********************************************
+Distro: {{ ansible_facts['distribution'] }}
+Company: {{ company_name }}
+Maintainer: {{ maintainer }}
+ 
+Debian systems use APT for package management.
+Enjoy working in a stable and user-friendly environment!
+ 
+{% elif ansible_facts['os_family'] == 'RedHat' %}
+##############################################
+#   Welcome to a RHEL-based System!          #
+##############################################
+Distro: {{ ansible_facts['distribution'] }}
+Company: {{ company_name }}
+Maintainer: {{ maintainer }}
+ 
+RHEL systems use YUM/DNF for package management.
+This environment is optimized for enterprise workloads!
+ 
+{% else %}
+------------------------------
+Welcome to an Unknown System!
+------------------------------
+Distro: {{ ansible_facts['distribution'] }}
+ 
+This OS family does not match Debian or RHEL.
+ 
+{% endif %}

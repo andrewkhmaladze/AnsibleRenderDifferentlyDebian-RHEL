@@ -1,0 +1,23 @@
+---
+- name: Render OS-specific MOTD
+  hosts: all
+  become: yes
+  gather_facts: yes
+ 
+  vars_files:
+    - ../vars/motd.yml
+ 
+  tasks:
+    - name: Deploy OS-dependent MOTD
+      template:
+        src: ../templates/motd.j2
+        dest: /etc/motd
+        mode: '0644'
+ 
+    - name: Display the generated MOTD (for students)
+      command: cat /etc/motd
+      register: motd_output
+      changed_when: false
+ 
+    - debug:
+        var: motd_output.stdout
